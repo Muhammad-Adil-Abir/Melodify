@@ -1,11 +1,19 @@
 {
   "compilerOptions": {
+<<<<<<< HEAD
     "target": "ES2022",
+=======
+    "target": "ES2017",
+>>>>>>> f54242eb078b69febe18c8c16c2cf64c7405b954
     "lib": [
       "dom",
       "dom.iterable",
       "esnext"
     ],
+<<<<<<< HEAD
+=======
+    "allowJs": false,
+>>>>>>> f54242eb078b69febe18c8c16c2cf64c7405b954
     "skipLibCheck": true,
     "strict": true,
     "noEmit": true,
@@ -16,17 +24,29 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
+<<<<<<< HEAD
     "plugins": [
       {
         "name": "next"
       }
     ],
+=======
+    "baseUrl": ".",
+>>>>>>> f54242eb078b69febe18c8c16c2cf64c7405b954
     "paths": {
       "@/*": [
         "./src/*"
       ]
     },
+<<<<<<< HEAD
     "allowJs": true
+=======
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
+>>>>>>> f54242eb078b69febe18c8c16c2cf64c7405b954
   },
   "include": [
     "next-env.d.ts",

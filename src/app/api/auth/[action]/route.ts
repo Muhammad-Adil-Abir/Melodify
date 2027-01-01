@@ -76,7 +76,11 @@ async function handleRegister(request: Request) {
   return ok(
     {
       user: { id: created.id, email: created.email, displayName: created.displayName },
+<<<<<<< HEAD
       verification: { sent: mail.delivered, url: mail.delivered || process.env.NODE_ENV === "production" ? undefined : verifyUrl },
+=======
+      verification: { sent: mail.delivered, url: mail.delivered ? undefined : verifyUrl },
+>>>>>>> f54242eb078b69febe18c8c16c2cf64c7405b954
     },
     201,
   );
@@ -135,7 +139,11 @@ async function handleResendVerification() {
     subject: "Verify your Melodify email",
     text: `Confirm your email address:\n${verifyUrl}\n\nThis link expires in 24 hours.`,
   });
+<<<<<<< HEAD
   return ok({ verified: false, sent: mail.delivered, url: mail.delivered || process.env.NODE_ENV === "production" ? undefined : verifyUrl });
+=======
+  return ok({ verified: false, sent: mail.delivered, url: mail.delivered ? undefined : verifyUrl });
+>>>>>>> f54242eb078b69febe18c8c16c2cf64c7405b954
 }
 
 async function handleForgotPassword(request: Request) {
@@ -156,7 +164,11 @@ async function handleForgotPassword(request: Request) {
     text: `Someone requested a password reset for your Melodify account.\n\n${resetUrl}\n\nThis link expires in 60 minutes. If this wasn't you, you can ignore this email.`,
   });
 
+<<<<<<< HEAD
   return ok({ sent: true, delivered: mail.delivered, url: mail.delivered || process.env.NODE_ENV === "production" ? undefined : resetUrl });
+=======
+  return ok({ sent: true, delivered: mail.delivered, url: mail.delivered ? undefined : resetUrl });
+>>>>>>> f54242eb078b69febe18c8c16c2cf64c7405b954
 }
 
 async function handleResetPassword(request: Request) {
