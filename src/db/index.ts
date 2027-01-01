@@ -4,7 +4,7 @@ import { Pool } from "pg";
 const databaseUrl = process.env.DATABASE_URL;
 
 if (!databaseUrl) {
-  throw new Error("DATABASE_URL is required");
+  throw new Error("DATABASE_URL is missing. Stop the server, run `npm run setup` in the project folder, then `npm run dev`.");
 }
 
 const globalForDb = globalThis as typeof globalThis & {

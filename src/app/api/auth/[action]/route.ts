@@ -76,7 +76,7 @@ async function handleRegister(request: Request) {
   return ok(
     {
       user: { id: created.id, email: created.email, displayName: created.displayName },
-      verification: { sent: mail.delivered, url: mail.delivered ? undefined : verifyUrl },
+      verification: { sent: mail.delivered, url: mail.delivered || process.env.NODE_ENV === "production" ? undefined : verifyUrl },
     },
     201,
   );
@@ -135,7 +135,7 @@ async function handleResendVerification() {
     subject: "Verify your Melodify email",
     text: `Confirm your email address:\n${verifyUrl}\n\nThis link expires in 24 hours.`,
   });
-  return ok({ verified: false, sent: mail.delivered, url: mail.delivered ? undefined : verifyUrl });
+  return ok({ verified: false, sent: mail.delivered, url: mail.delivered || process.env.NODE_ENV === "production" ? undefined : verifyUrl });
 }
 
 async function handleForgotPassword(request: Request) {
@@ -156,7 +156,7 @@ async function handleForgotPassword(request: Request) {
     text: `Someone requested a password reset for your Melodify account.\n\n${resetUrl}\n\nThis link expires in 60 minutes. If this wasn't you, you can ignore this email.`,
   });
 
-  return ok({ sent: true, delivered: mail.delivered, url: mail.delivered ? undefined : resetUrl });
+  return ok({ sent: true, delivered: mail.delivered, url: mail.delivered || process.env.NODE_ENV === "production" ? undefined : resetUrl });
 }
 
 async function handleResetPassword(request: Request) {

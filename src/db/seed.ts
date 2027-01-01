@@ -160,7 +160,7 @@ async function runSeed({ onlyIfEmpty = false, silent = false }: SeedOptions) {
 
     /* ------------------------------------------------------------- users */
     const userIds = new Map<string, string>();
-    for (const account of demoAccounts) {
+    for (const account of process.env.NODE_ENV === "production" ? [] : demoAccounts) {
       const [created] = await db
         .insert(profiles)
         .values({
